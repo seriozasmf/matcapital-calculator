@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'self'"><meta name="theme-color" content="#226987"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Маткапитал"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><title>Калькулятор долей по материнскому капиталу</title>
+<style>
+:root{color-scheme:light;--ink:#172e47;--muted:#52677b;--line:#dce4ec;--accent:#226987;--bg:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}main{max-width:1100px;margin:auto;padding:28px 20px 40px}header{border-top:4px solid var(--accent);padding:20px 0 16px}.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:700;color:var(--accent);text-transform:uppercase}h1{font-size:clamp(25px,4vw,36px);line-height:1.12;letter-spacing:-.7px;margin:9px 0 10px}h2{font-size:19px;margin:0 0 14px}p{margin:8px 0}.muted,small{color:var(--muted)}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 18px #172e4708}label{display:block;font-weight:600;margin:0 0 13px}input,select,button,textarea{font:inherit}input,select{display:block;width:100%;margin-top:5px;border:1px solid #aebdcb;border-radius:7px;padding:10px 11px;background:white;color:var(--ink)}input:focus,select:focus,button:focus-visible,textarea:focus{outline:3px solid #8cc9e5;outline-offset:2px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}.pair label{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.pair select{min-width:0;min-height:44px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}button{border:1px solid #b6c7d4;border-radius:8px;background:#fff;color:var(--ink);padding:10px 13px;font-weight:650;cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}.metric{border:1px solid var(--line);border-radius:10px;padding:12px;background:#f8fafc}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:clamp(18px,2.4vw,25px);overflow-wrap:anywhere;line-height:1.2;margin-top:5px;font-variant-numeric:tabular-nums}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 7px;vertical-align:top}th{font-size:12px;color:var(--muted);font-weight:600}th:first-child,td:first-child{text-align:left}td strong{display:block}td small{display:block}td:nth-child(2){overflow-wrap:anywhere}tfoot{font-weight:700}.bar{height:15px;border-radius:7px;display:flex;overflow:hidden;background:var(--line);margin:10px 0 16px}.bar span{height:100%}.note{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;font-size:13px;color:var(--muted)}.check{font-size:13px;margin:12px 0;color:#24634b}.error{color:#a12727;background:#fff3f2;padding:12px;border-radius:8px}#copybox{width:100%;min-height:130px;margin-top:12px}footer{margin-top:18px;font-size:13px;color:var(--muted)}details{margin-top:12px}summary{cursor:pointer;font-weight:650} [hidden]{display:none!important}@media(max-width:800px){.layout{grid-template-columns:1fr}main{padding:16px 12px 30px}.panel{padding:15px}}@media(max-width:440px){input,select{font-size:16px}th,td{padding:8px 4px;font-size:12px}.metric strong{font-size:18px}.metrics{gap:7px}.panel{padding:12px}}/* Keep the result readable without horizontal scrolling on phones. */
+@media screen and (max-width: 800px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:13px;line-height:1.45}
+  main{padding:12px 9px 24px;min-width:0}
+  header{padding:12px 0}
+  h1{font-size:23px;letter-spacing:-.4px}
+  h2{font-size:17px;margin-bottom:10px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .panel{min-width:0;padding:12px;border-radius:11px}
+  label{font-size:13px;margin-bottom:11px}
+  input,select{min-width:0;font-size:14px;padding:8px 9px;min-height:44px}
+  .pair{gap:9px}
+  .actions{gap:7px;margin-top:12px}
+  button{font-size:13px;min-height:44px;padding:8px 10px}
+  .metrics{gap:7px;margin-bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric{min-width:0;padding:9px}
+  .metric span{font-size:11px}
+  .metric strong{font-size:17px;white-space:nowrap;overflow-wrap:normal}
+  .metric.wide-number{grid-column:1/-1}
+  .metric.wide-number strong{font-size:12px}
+  .bar{margin:8px 0 10px;height:12px}
+  .note,.check,footer{font-size:12px;overflow-wrap:anywhere}
+  .note{margin-top:12px;padding-top:9px}
+  .tablewrap{overflow:visible;min-width:0}
+  table,tbody,tfoot{display:block;width:100%;min-width:0}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  tbody tr,tfoot tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+  td{display:block;border:0;padding:0;min-width:0;font-size:13px;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+  td:nth-child(2){text-align:right;overflow-wrap:normal}
+  td:nth-child(2) strong{white-space:nowrap;overflow-wrap:normal;font-size:14px}
+  td:nth-child(2) small{font-size:11px;overflow-wrap:anywhere}
+  tr.wide-number td:first-child,tr.wide-number td:nth-child(2){grid-column:1/-1;text-align:left}
+  tr.wide-number td:nth-child(2) strong{font-size:11px}
+  td:nth-child(3),td:nth-child(4){font-size:12px}
+  td:nth-child(3)::before,td:nth-child(4)::before{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-bottom:2px}
+  td:nth-child(3)::before{content:'При покупке, ₽'}
+  td:nth-child(4)::before{content:'При продаже, ₽'}
+  tfoot tr{background:#f8fafc;padding:10px 8px;border-radius:6px;border:0;margin-top:4px}
+}
+/* iOS Safari avoids automatic zoom on form focus at 16px. */
+@supports (-webkit-touch-callout:none){@media screen and (max-width:800px){input,select{font-size:16px}}}
+#printInputs{display:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  body{background:white;color:#111;font-size:11px;line-height:1.28}
+  main{max-width:none;margin:0;padding:0}
+  header{border-top:2px solid #226987;padding:6px 0 8px}
+  .eyebrow{font-size:9px;letter-spacing:.7px}
+  h1{font-size:22px;letter-spacing:-.3px;margin:4px 0}
+  header p{font-size:11px;margin:3px 0}
+  .layout{display:block}
+  .panel{border:0;box-shadow:none;padding:0;border-radius:0;background:white;margin:0 0 10px}
+  h2{font-size:14px;margin:0 0 6px}
+  #form,.layout>section:first-child>.note,.actions,button,#copybox,#status,.bar,footer details{display:none!important}
+  #printInputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 12px;margin:0;padding:7px 9px;border:1px solid #dce4ec}
+  #printInputs div{min-width:0;break-inside:avoid}
+  #printInputs dt{font-size:10px;color:#52677b}
+  #printInputs dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+  .metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 6px}
+  .metric{padding:5px;border-radius:4px;break-inside:avoid}
+  .metric span{font-size:10px}.metric strong{font-size:13px;margin-top:3px;line-height:1.15}
+  .tablewrap{overflow:visible}
+  table{table-layout:fixed;width:100%}
+  th,td{font-size:11px;line-height:1.2;padding:4px 4px;overflow-wrap:anywhere}
+  th:first-child{width:29%}th:nth-child(2){width:29%}th:nth-child(3),th:nth-child(4){width:21%}
+  td small{font-size:9px;line-height:1.15}
+  tr{break-inside:avoid}
+  .note{font-size:10px;line-height:1.25;margin-top:6px;padding-top:5px}
+  .check{font-size:10px;margin:6px 0}
+  footer{margin-top:8px;font-size:9px;line-height:1.27;break-inside:avoid}
+  footer p{margin:4px 0 0}
+}
+.pwa-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.pwa-tools p{font-size:12px;color:var(--muted);margin:0}.pwa-tools button{font-size:13px}.pwa-help{font-size:13px;margin:6px 0;color:var(--muted)}@media print{.pwa-tools,.pwa-help,noscript{display:none!important}}
+</style></head><body><main><header><div class="eyebrow">Инструмент риелтора · автономный расчёт</div><h1>Калькулятор долей по материнскому капиталу</h1><p class="muted">Точные дроби, округление в пользу детей и совместная собственность супругов.</p><div class="pwa-tools"><button type="button" id="installApp" hidden>Установить приложение</button><button type="button" id="installHelp" aria-expanded="false">Как установить</button><p id="offlineStatus" role="status">Проверяем автономный режим…</p></div><p class="pwa-help" id="installInstructions" hidden>iPhone / iPad: откройте ссылку в Safari → «Поделиться» → «На экран Домой» → включите «Открыть как веб-приложение», если есть такой переключатель. Android: откройте ссылку в Chrome → меню ⋮ → «Установить приложение» или «Добавить на главный экран». После установки откройте приложение с иконки при включённом интернете и дождитесь сообщения о готовности автономного режима.</p><noscript><p class="error">Для вычислений нужен JavaScript. Откройте веб-ссылку в Safari или Chrome, а не предпросмотр вложения.</p></noscript></header>
+<div class="layout"><section class="panel"><h2>Исходные данные</h2><form id="form" autocomplete="off"><label>Цена приобретения, ₽<input id="price" inputmode="decimal" value="15 015 780" maxlength="24"></label><label>Использованный маткапитал, ₽<input id="capital" inputmode="decimal" value="693 144" maxlength="24"></label><label>Цена продажи / текущая стоимость, ₽ <small>(необязательно)</small><input id="sale" inputmode="decimal" value="20 000 000" maxlength="24"></label><div class="pair"><label>Взрослых в расчёте<select id="adults"><option value="0">0</option><option value="1">1 взрослый</option><option value="2" selected>2 супруга</option></select></label><label>Детей<select id="children"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label></div><label>Способ расчёта<select id="method"><option value="practical">Практический (вверх)</option><option value="exact">Математически точный</option></select></label><label>Режим собственности<select id="ownership"><option value="mixed">Доли + совместная</option><option value="combined">Детские + общая супругов</option><option value="separate">Отдельные доли всех</option></select></label><small id="ownershipHelp">Остаток после выделения индивидуальных долей принадлежит супругам совместно.</small><div class="actions"><button type="reset">Сбросить всё</button></div></form><dl id="printInputs" aria-label="Исходные данные для печати"></dl><div class="note">Вводите фактически использованную сумму маткапитала, а не номинал сертификата. Состав семьи определяется по конкретной сделке.</div></section>
+<section class="panel"><h2>Результат расчёта</h2><div id="error" class="error" role="alert" hidden></div><p id="empty" class="muted" role="status" hidden>Введите стоимость покупки, использованный маткапитал и количество членов семьи для расчёта.</p><div id="results" aria-live="polite"><div class="metrics"><div class="metric"><span>Общий знаменатель</span><strong id="den"></strong></div><div class="metric"><span>Доля каждого ребёнка</span><strong id="child"></strong></div><div class="metric"><span>Доля маткапитала в цене покупки</span><strong id="ratio"></strong></div><div class="metric"><span>Совместная собственность супругов</span><strong id="joint"></strong></div></div><div id="bar" class="bar" aria-hidden="true"></div><div class="tablewrap"><table><thead><tr><th>Правообладатель</th><th>Доля / %</th><th>При покупке, ₽</th><th>При продаже, ₽</th></tr></thead><tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div><div class="check" id="check"></div><div id="equivalent" class="note"></div><div id="comparison" class="note"></div><div id="kidsTotal" class="note"></div></div><div class="actions"><button id="copy" class="primary" type="button">Копировать расчёт</button><button id="print" type="button">Печать / PDF</button></div><p id="status" role="status" class="muted"></p><textarea id="copybox" readonly hidden aria-label="Текст расчёта для копирования"></textarea></section></div>
+<footer><strong>Правовая оговорка.</strong> Пропорциональная модель учитывает равенство долей членов семьи в части жилья, оплаченной маткапиталом (ч. 4 ст. 10 закона № 256-ФЗ; Обзор судебной практики ВС РФ от 22.06.2016). Округление до удобной дроби — добровольный вариант, а не установленный законом обязательный размер. Модель предполагает общие средства супругов и их равенство при условном разделе; личные вложения, брачный договор и иные обстоятельства требуют отдельного расчёта. Совместная доля супругов не разделена юридически. Для ДДУ это расчёт будущих долей, а не зарегистрированного права. Суммы в таблице — пропорциональная оценка, без учёта ипотеки, расходов, налогов и условий опеки. Округление денежных значений по строкам может дать разницу в несколько копеек.<details><summary>Как считается доля</summary><p>Точный размер индивидуальной доли = использованный маткапитал / (первоначальная цена × число членов семьи). Практический вариант: знаменатель = целая часть (первоначальная цена × число членов семьи / маткапитал). Остаток распределяется по выбранному режиму. При необходимости знаменатель увеличивается, чтобы отдельные доли супругов были равными. Дроби рассчитываются целыми числами в копейках, без ошибок двоичного округления.</p></details><p>Версия 2.0 · PWA. Введённые суммы не отправляются и не сохраняются.</p></footer></main>
+<script>
+'use strict';
+function money(s,optional=false){s=s.trim().replace(/\s+/gu,'').replace(',','.');if(optional&&s==='')return null;if(!/^\d{1,15}(\.\d{1,2})?$/.test(s))throw Error('Введите суммы в рублях, не более двух знаков после запятой.');const [r,c='']=s.split('.');return BigInt(r)*100n+BigInt(c.padEnd(2,'0'));}
+function gcd(a,b){while(b){[a,b]=[b,a%b]}return a||1n}
+function frac(a,b){const g=gcd(a,b);return `${a/g}/${b/g}`}
+function round(a,b){return (a+b/2n)/b}
+function rub(c){if(c===null)return '—';return (c/100n).toLocaleString('ru-RU')+','+String(c%100n).padStart(2,'0')}
+function pct(a,b){const v=round(a*100000000n,b);const f=String(v%1000000n).padStart(6,'0').replace(/0+$/,'');return String(v/1000000n)+(f?','+f:'')+'%'}
+function calculate(p,m,s,a,k,method,ownership){if(p<=0n||m<=0n||m>p||s!==null&&s<=0n)throw Error('Цена и маткапитал должны быть положительными; маткапитал не может превышать цену покупки.');if(![1,2].includes(a)||!Number.isInteger(k)||k<1||k>10)throw Error('Проверьте состав семьи.');const A=BigInt(a),K=BigInt(k),N=A+K,g=gcd(m,p*N),exactD=p*N/g,exactU=m/g,base=p*N/m;let d=method==='exact'?exactD:base,u=method==='exact'?exactU:1n;let rest=d-N*u;const mode=a===1?'separate':ownership;if(mode==='separate'){const factor=A/gcd(A,rest);d*=factor;u*=factor;rest*=factor}const joint=mode==='mixed'?rest:mode==='combined'?d-K*u:0n;const rows=[];const add=(name,num,color)=>{if(num>0n)rows.push({name,num,color})};if(mode!=='combined')for(let i=0;i<a;i++)add(a===1?'Владелец сертификата':i===0?'Мать':'Отец',mode==='separate'?u+rest/A:u,i===0?'#365f88':'#7b9dbb');for(let i=0;i<k;i++)add('Ребёнок '+(i+1),u,['#dca34e','#e9c87d','#70a691','#af95c2'][i%4]);add('Совместная собственность супругов',joint,'#82919d');const sum=rows.reduce((t,r)=>t+r.num,0n);if(sum!==d||u*p*N<m*d)throw Error('Внутренняя ошибка расчёта.');return {p,m,s,a,k,N,d,u,joint,rest,mode,method,rows,sum,exactD,exactU,base};}
+if(typeof document!=='undefined'){
+const $=id=>document.getElementById(id);let report='';
+function wideNumber(el,text,limit=13){el.classList.toggle('wide-number',text.length>limit)}
+function cell(row,text){const c=row.insertCell();c.textContent=text;return c}
+function render(){const a=Number($('adults').value),k=Number($('children').value);$('ownership').disabled=a!==2;const mode=a===1?'separate':$('ownership').value;$('ownershipHelp').textContent=mode==='mixed'?'Остаток после индивидуальных долей — совместная собственность супругов.':mode==='combined'?'Все доли, кроме детских, остаются в совместной собственности супругов.':'У каждого правообладателя отдельная доля.';$('status').textContent='';$('copybox').hidden=true;$('copybox').value='';$('empty').hidden=true;try{const p=money($('price').value,true),m=money($('capital').value,true),s=money($('sale').value,true)||null;if(!p||!m||a===0||k===0){$('empty').hidden=false;$('error').hidden=true;$('results').hidden=true;$('copy').disabled=$('print').disabled=true;report='';return}const r=calculate(p,m,s,a,k,$('method').value,mode);const {d,u,joint,rest,rows,N}=r;const cost=(v,num)=>v===null?null:round(v*num,d);$('error').hidden=true;$('results').hidden=false;$('copy').disabled=$('print').disabled=false;$('den').textContent=d.toLocaleString('ru-RU');$('child').textContent=frac(u,d);$('ratio').textContent=pct(m,p);$('joint').textContent=joint?`${joint}/${d}`:'—';for(const id of ['den','child','ratio','joint'])wideNumber($(id).parentElement,$(id).textContent,12);$('rows').replaceChildren();$('bar').replaceChildren();for(const x of rows){const tr=$('rows').insertRow();cell(tr,x.name);const c=cell(tr,'');const strong=document.createElement('strong');strong.textContent=`${x.num}/${d}`;wideNumber(tr,strong.textContent);const small=document.createElement('small');small.textContent=pct(x.num,d)+(frac(x.num,d)!==strong.textContent?' · '+frac(x.num,d):'');c.append(strong,small);cell(tr,rub(cost(p,x.num)));cell(tr,rub(cost(s,x.num)));const segment=document.createElement('span');segment.style.width=Number(x.num)*100/Number(d)+'%';segment.style.backgroundColor=x.color;$('bar').append(segment)}$('total').replaceChildren();const t=$('total').insertRow();cell(t,'Итого');const totalShare=cell(t,'');const totalStrong=document.createElement('strong');totalStrong.textContent=`${d}/${d}`;const totalPercent=document.createElement('small');totalPercent.textContent='100%';totalShare.append(totalStrong,totalPercent);wideNumber(t,totalStrong.textContent);cell(t,rub(p));cell(t,rub(s));$('check').textContent='Проверка: сумма долей 100%; индивидуальная доля ребёнка не ниже пропорционального расчёта.';let eq='';if(a===2){const f=frac(d-BigInt(k)*u,2n*d);eq=mode==='mixed'?`Условный эквивалент каждого супруга: ${u}/${d} + (${rest}/${d} ÷ 2) = ${f}.`:mode==='combined'?`Условный эквивалент каждого супруга: (${joint}/${d} ÷ 2) = ${f}.`:`Отдельная доля каждого супруга: ${f}.`;if(mode!=='separate')eq+=' Это не зарегистрированная отдельная доля в совместном имуществе.';eq+=' Стоимость при продаже: '+rub(s===null?null:round(s*(d-BigInt(k)*u),2n*d))+' ₽.'}$('equivalent').hidden=!eq;$('equivalent').textContent=eq;const extra=round(p*u*N-m*d,d*N);$('comparison').textContent=`Точная детская доля: ${frac(r.exactU,r.exactD)} (${rub(round(m,N))} ₽ при покупке). Практическая: 1/${r.base}. Выбранная доля: ${rub(cost(p,u))} ₽ при покупке; превышение точного размера: ${rub(extra)} ₽.`;$('kidsTotal').textContent=`Стоимость всех детских долей при продаже: ${s===null?'не рассчитана':rub(cost(s,u*BigInt(k)))+' ₽'}.`;report=['Расчёт долей по материнскому капиталу',`Цена приобретения: ${rub(p)} ₽`,`Маткапитал: ${rub(m)} ₽`,`Цена продажи: ${s===null?'не указана':rub(s)+' ₽'}`,`Взрослых: ${a}; детей: ${k}`,`Метод: ${$('method').selectedOptions[0].textContent}`,`Режим: ${a===1?'Отдельные доли':$('ownership').selectedOptions[0].textContent}`,'',...rows.map(x=>`${x.name}: ${x.num}/${d} (${pct(x.num,d)}); покупка ${rub(cost(p,x.num))} ₽; продажа ${rub(cost(s,x.num))}${s===null?'':' ₽'}`),`Итого: ${d}/${d} (100%)`,eq,$('comparison').textContent,$('kidsTotal').textContent,'Расчёт ориентировочный; совместная собственность юридически не разделена.'].filter(Boolean).join('\n');}catch(e){$('error').textContent=e.message;$('error').hidden=false;$('results').hidden=true;$('copy').disabled=$('print').disabled=true;report=''}}
+// Group integer digits while retaining the decimal part and logical caret position.
+function formatMoneyInput(input){
+  const value=input.value, compact=value.replace(/\s+/gu,'');
+  if(!/^\d*(?:[,.]\d*)?$/.test(compact))return;
+  const caret=input.selectionStart;
+  const logical=caret===null?null:value.slice(0,caret).replace(/\s+/gu,'').length;
+  const formatted=compact.replace(/^\d+/,digits=>digits.replace(/\B(?=(\d{3})+(?!\d))/g,' '));
+  if(formatted===value)return;
+  input.value=formatted;
+  if(logical!==null){
+    let pos=0, count=0;
+    while(pos<formatted.length&&count<logical){if(!/\s/u.test(formatted[pos]))count++;pos++;}
+    input.setSelectionRange(pos,pos);
+  }
+}
+function preparePrint(){
+  const list=$('printInputs');list.replaceChildren();
+  const option=id=>$(id).selectedOptions[0].textContent;
+  const inputs=[['Цена приобретения, ₽',$('price').value],['Маткапитал, ₽',$('capital').value],['Цена продажи, ₽',/^0(?:[,.]0*)?$/.test($('sale').value.trim())?'Не указана':$('sale').value||'Не указана'],['Состав семьи',`Взрослых: ${$('adults').value}; детей: ${$('children').value}`],['Способ расчёта',option('method')],['Режим собственности',$('adults').value==='1'?'Отдельные доли':option('ownership')]];
+  for(const [label,value] of inputs){const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;item.append(dt,dd);list.append(item);}
+}
+const moneyFields=['price','capital','sale'];
+$('form').addEventListener('input',e=>{if(e.isComposing)return;if(moneyFields.includes(e.target.id))formatMoneyInput(e.target);render()});
+$('form').addEventListener('compositionend',e=>{if(moneyFields.includes(e.target.id))formatMoneyInput(e.target);render()});
+window.addEventListener('beforeprint',preparePrint);
+$('form').addEventListener('submit',e=>e.preventDefault());$('form').addEventListener('reset',e=>{e.preventDefault();for(const id of ['price','capital','sale','adults','children'])$(id).value='0';$('method').value='practical';$('ownership').value='mixed';render();});$('print').addEventListener('click',()=>window.print());$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(report);$('status').textContent='Расчёт скопирован.'}catch{const box=$('copybox');box.hidden=false;box.value=report;box.focus();box.select();let ok=false;try{ok=document.execCommand('copy')}catch{}$('status').textContent=ok?'Расчёт скопирован.':'Выделен текст расчёта. Нажмите Ctrl+C или выберите «Копировать».'}});render();}
+</script><script src="pwa.js" defer></script></body></html>
